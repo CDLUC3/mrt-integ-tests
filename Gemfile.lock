@@ -12,8 +12,8 @@ GEM
       public_suffix (>= 2.0.2, < 8.0)
     ast (2.4.3)
     aws-eventstream (1.4.1)
-    aws-partitions (1.1315.0)
-    aws-sdk-core (3.273.0)
+    aws-partitions (1.1320.0)
+    aws-sdk-core (3.275.0)
       aws-eventstream (~> 1, >= 1.4.1)
       aws-partitions (~> 1, >= 1.992.0)
       aws-sigv4 (~> 1.9)
@@ -22,8 +22,8 @@ GEM
       jmespath (~> 1, >= 1.6.1)
       logger
       rexml (~> 3.4, >= 3.4.2)
-    aws-sdk-ssm (1.237.0)
-      aws-sdk-core (~> 3, >= 3.270.0)
+    aws-sdk-ssm (1.238.0)
+      aws-sdk-core (~> 3, >= 3.274.0)
       aws-sigv4 (~> 1.5)
     aws-sigv4 (1.12.1)
       aws-eventstream (~> 1, >= 1.0.2)
@@ -50,7 +50,7 @@ GEM
     colorize (1.1.0)
     diff-lcs (1.6.2)
     io-console (0.9.5)
-    jmespath (1.6.2)
+    jmespath (1.7.0)
     json (3.2.0)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
@@ -69,9 +69,9 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    prism (2.1.0)
-    prism (2.1.0-arm64-darwin)
-    prism (2.1.0-x86_64-linux-gnu)
+    prism (2.2.0)
+    prism (2.2.0-arm64-darwin)
+    prism (2.2.0-x86_64-linux-gnu)
     public_suffix (7.1.0)
     racc (1.8.1)
     rack (3.2.9)
@@ -83,7 +83,7 @@ GEM
     regexp_parser (2.13.4)
     reline (0.7.0)
       io-console (~> 0.5)
-    rexml (3.4.5)
+    rexml (3.4.7)
     rspec (3.13.2)
       rspec-core (~> 3.13.0)
       rspec-expectations (~> 3.13.0)
@@ -115,7 +115,7 @@ GEM
       racc
     ruby-progressbar (1.13.0)
     rubyzip (3.7.1)
-    selenium-webdriver (4.54.0)
+    selenium-webdriver (4.55.0)
       base64 (~> 0.2)
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
@@ -147,4 +147,4 @@ DEPENDENCIES
   uc3-ssm!
 
 BUNDLED WITH
-  4.1.1
+  4.1.2
