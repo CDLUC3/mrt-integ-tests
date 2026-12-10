@@ -3,7 +3,7 @@
 #   All rights reserved
 #*********************************************************************
 
-FROM public.ecr.aws/docker/library/ruby:3.4
+FROM public.ecr.aws/docker/library/ruby:3.4 as build
 
 RUN apt-get update -y && \
     apt-get install -y libarchive-tools zip jq yq && \
@@ -16,6 +16,13 @@ COPY Gemfile* ./
 RUN bundle install
 
 COPY . .
+
+FROM public.ecr.aws/docker/library/ruby:3.4
+
+RUN apt-get update -y && \
+    apt-get -y upgrade
+
+COPY --from=build /usr/local/bundle /usr/local/bundle
 
 # https://serverfault.com/questions/683605/docker-container-time-timezone-will-not-reflect-changes
 ENV TZ=America/Los_Angeles
