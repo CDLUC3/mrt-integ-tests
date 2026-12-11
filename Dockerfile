@@ -22,6 +22,7 @@ COPY . .
 FROM public.ecr.aws/docker/library/ruby:3.4
 
 RUN apt-get update -y && \
+    apt-get install -y zip jq yq && \
     apt-get -y upgrade
 
 WORKDIR /app

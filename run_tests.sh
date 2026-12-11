@@ -17,7 +17,7 @@ FAIL=0
 
 # Return Code ignores tee 
 set -o pipefail
-bundle exec rspec /spec/test --no-color 2>&1 | tee -a $statfile || FAIL=1
+bundle exec rspec /app/spec/test --no-color 2>&1 | tee -a $statfile || FAIL=1
 # Restore RC
 set +o pipefail
 
