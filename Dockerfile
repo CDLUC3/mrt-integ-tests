@@ -38,4 +38,4 @@ RUN curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2
     rm -rf awscliv2.zip aws
 
 # CMD ["bundle", "exec", "rspec", "/spec/test/demo_spec.rb:33"]
-CMD ["bundle", "exec", "rspec", "/spec/test"]
+CMD ["bundle", "exec", "rspec", "/app/spec/test"]
