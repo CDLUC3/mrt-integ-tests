@@ -15,6 +15,10 @@ task_init
 
 FAIL=0
 
+echo $PREVIEW_URL
+curl $PREVIEW_URL
+echo "after curl"
+
 # Return Code ignores tee 
 set -o pipefail
 bundle exec rspec /app/spec/test --no-color 2>&1 | tee -a $statfile || FAIL=1
