@@ -3,30 +3,28 @@
 #   All rights reserved
 #*********************************************************************
 
-FROM public.ecr.aws/docker/library/ruby:3.4 as build
+FROM public.ecr.aws/lambda/ruby:3.4 AS build
 
-RUN apt-get update -y && \
-    apt-get install -y libarchive-tools zip jq yq && \
-    apt-get -y upgrade
-
-RUN gem install bundler
+RUN dnf clean all && \
+    dnf -y update && \
+    dnf -y install git gcc-c++ make tar xz zip jq yq && \
+    dnf -y upgrade
 
 WORKDIR /app
 
-COPY Gemfile* ./
+COPY . /app
 
 RUN bundle install
 
-COPY . .
+FROM public.ecr.aws/lambda/ruby:3.4
 
-FROM public.ecr.aws/docker/library/ruby:3.4
-
-RUN apt-get update -y && \
-    apt-get install -y zip jq yq && \
-    apt-get -y upgrade
+RUN dnf clean all && \
+    dnf -y update && \
+    dnf -y install zip jq yq && \
+    dnf -y upgrade
 
 WORKDIR /app
-COPY --from=build /usr/local/bundle /usr/local/bundle
+
 COPY --from=build /app /app
 
 # https://serverfault.com/questions/683605/docker-container-time-timezone-will-not-reflect-changes
