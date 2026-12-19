@@ -36,7 +36,7 @@ ui_base() {
 }
 
 ui_base_ipv6() {
-  host=$(service_ip ui):8086
+  host=$(service_ipv6 ui):8086
   echo $host
 }
 
