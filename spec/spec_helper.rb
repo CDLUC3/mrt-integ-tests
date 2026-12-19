@@ -319,6 +319,7 @@ def create_web_session
   @test_config = TestObjectPrefix.get_yaml_config
 
   Capybara.app_host = @test_config['url']
+  puts("Capybara.app_host=#{Capybara.app_host}")
   Capybara.run_server = false # don't start Rack
 
   if ENV['CHROME_URL']
