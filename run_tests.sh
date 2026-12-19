@@ -15,6 +15,7 @@ task_init
 
 FAIL=0
 
+unset PROXY_PATH
 if [[ "$PREVIEW_URL" == "http://ui:8086" ]]
 then
   export PREVIEW_URL="http://$(ui_base)"
