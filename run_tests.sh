@@ -15,9 +15,10 @@ task_init
 
 FAIL=0
 
-echo $PREVIEW_URL
-curl $PREVIEW_URL
-echo "after curl"
+if [[ "$PREVIEW_URL" == "http://ui:8086" ]]
+then
+  export PREVIEW_URL=$(ui_base)
+fi
 
 # Return Code ignores tee 
 set -o pipefail

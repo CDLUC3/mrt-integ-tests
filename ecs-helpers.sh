@@ -1,5 +1,25 @@
 #! /bin/bash
 
+service_ip() {
+  local service=$1
+  local result=$(aws servicediscovery discover-instances \
+    --service-name "$service" --namespace-name "merritt-${MERRITT_ECS}")
+  
+  local count=$(echo "$result" | jq '.Instances | length')
+  
+  if [ "$count" -eq 0 ]; then
+    echo "no-host-found-for-$service"
+    return
+  fi
+  
+  echo "$result" | jq -r ".Instances[ $RANDOM % $count ].Attributes.AWS_INSTANCE_IPV4"
+}
+
+ui_base() {
+  host=$(service_ip ui):8086
+  echo $host
+}
+
 make_status() {
   datetime=$(TZ="America/Los_Angeles" date "+%Y-%m-%d %H:%M:%S")
   status=$1
