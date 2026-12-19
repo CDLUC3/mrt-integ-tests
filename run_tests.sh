@@ -18,7 +18,7 @@ FAIL=0
 unset PROXY_PATH
 if [[ "$PREVIEW_URL" == "http://ui:8086" ]]
 then
-  export PREVIEW_URL="http://$(ui_base)"
+  export PREVIEW_URL="http://$(ui_base_ipv6)"
 fi
 echo "PREVIEW_URL=$PREVIEW_URL"
 
