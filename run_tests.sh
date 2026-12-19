@@ -17,7 +17,7 @@ FAIL=0
 
 if [[ "$PREVIEW_URL" == "http://ui:8086" ]]
 then
-  export PREVIEW_URL=$(ui_base)
+  export PREVIEW_URL="http://$(ui_base)"
 fi
 
 # Return Code ignores tee 
