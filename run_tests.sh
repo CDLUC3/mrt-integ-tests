@@ -19,6 +19,7 @@ if [[ "$PREVIEW_URL" == "http://ui:8086" ]]
 then
   export PREVIEW_URL="http://$(ui_base)"
 fi
+echo "PREVIEW_URL=$PREVIEW_URL"
 
 # Return Code ignores tee 
 set -o pipefail
