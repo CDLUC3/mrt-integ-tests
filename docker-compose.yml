@@ -20,6 +20,7 @@ services:
     - downloads:/tmp/downloads
     environment:
       #uncomment the following when running rspec with a non-headless chrome
+      SSM_SKIP_RESOLUTION: Y
       CHROME_URL: http://chrome:4444/wd/hub
       SSM_ROOT_PATH: ${SSM_ROOT_PATH:-/uc3/mrt/dev/}
       HOSTNAME: ${HOSTNAME}.cdlib.org

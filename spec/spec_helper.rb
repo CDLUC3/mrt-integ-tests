@@ -319,12 +319,12 @@ def create_web_session
   @test_config = TestObjectPrefix.get_yaml_config
 
   Capybara.app_host = @test_config['url']
-  puts("Capybara.app_host=#{Capybara.app_host}")
   Capybara.run_server = false # don't start Rack
 
   if ENV['CHROME_URL']
     Capybara.register_driver :remote do |app|
       options = Selenium::WebDriver::Options.chrome
+      # options.page_load_strategy = :eager
 
       Capybara::Selenium::Driver.new(app, browser: :remote, options: options,
         url: ENV['CHROME_URL'])
@@ -336,7 +336,7 @@ def create_web_session
 end
 
 def end_web_session(session)
-  session.reset!
+  # session.reset!
   session.driver.quit
 end
 
